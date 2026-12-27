@@ -27,18 +27,18 @@ const SITE = {
   name: "Tianyu Lu",
   eyebrow: "TAMS · University of North Texas · Class of 2027",
   tagline:
-    "TAMS student at the University of North Texas, working on multi-robot task dispatching, autonomous-driving perception, racing-drone hardware, and aerodynamic simulation.",
+    "I study how robots share work and how computers interpret camera images. I also build drones and record podcasts about engineering failures and self-driving cars.",
   description:
     "Tianyu Lu — student at the Texas Academy of Mathematics and Science, University of North Texas. Research in multi-robot dispatching and autonomous-driving perception, plus drone hardware and aerodynamics.",
   location: "Denton, TX",
   school: "TAMS, University of North Texas",
   email: "TianyuLu@my.unt.edu",
   github: "",
-  resume: "docs/TianyuLuResume.pdf",
+  resume: "docs/TianyuLuResume.pdf?v=20261226",
   about: [
-    "I'm a student at the Texas Academy of Mathematics and Science at the University of North Texas in Denton (August 2025–May 2027, expected). TAMS is a residential early-college program; I take university coursework in grades 11–12.",
-    "I finished grades 9–10 at Jasper High School in Plano, Texas (August 2023–May 2025) before coming to TAMS.",
-    "Most of my time goes to autonomous systems, drone hardware, and simulation — dispatching ground robots from aerial sensing, multi-camera perception, and studying how a design change shows up in the flow."
+    "I’m a student at the Texas Academy of Mathematics and Science (TAMS), a residential early-college program at the University of North Texas. I attended Jasper High School in Plano for grades 9 and 10, then enrolled at TAMS in August 2025. I expect to graduate in May 2027.",
+    "At Jasper, I started the school’s first physics club and coached our PhysicsBowl team to second place in Division 1, Region 11 (Texas). At TAMS, I lead weekly F=ma practice sessions and tutor fourth and fifth graders at Stephens Elementary.",
+    "I started my Himalaya channel in 2018 with recitations and English dubbing. In late 2025, I began writing and recording two engineering series. I’ve produced 26 episodes so far, 17 for Engineering Insights and 9 for Self-Driving Beginner’s Journal. The channel has over 17,000 plays across all recordings."
   ],
   skills: [
     {
@@ -58,7 +58,7 @@ const SITE = {
     {
       heading: "Communication",
       items:
-        "Research writing; technical podcast scripting, recording, and production"
+        "Research writing, poster presentations, podcast scripting, recording, and production"
     },
     {
       heading: "Programming Languages",
@@ -71,6 +71,7 @@ const ENTRIES = [
   /* ----------------------------- EXPERIENCE ----------------------------- */
   {
     id: "yang-lab",
+    date: "Grades 11–12",
     kind: "experience",
     title: "UAV-Assisted UGV Task Dispatching",
     role: "Student Researcher",
@@ -78,7 +79,7 @@ const ENTRIES = [
     image: "images/yang-lab-results.svg",
     imageFit: "contain",
     blurb:
-      "Built a ROS 2/Open-RMF experiment pipeline and an attention-enhanced PPO dispatcher for three UGVs receiving UAV-discovered tasks. In the current repeated-run batch, Attn-PPO reduced mean mission time by 16.0% versus PPO while improving workload balance.",
+      "I built a scheduler that assigns tasks from a simulated drone to three ground robots. In an airport simulation, the robots completed 20 tasks in 16% less time on average than with standard PPO. IEEE AIoT 2026 accepted my first-author paper on this work.",
     tags: [
       "Attn-PPO",
       "ROS 2",
@@ -150,7 +151,11 @@ const ENTRIES = [
           "Accepted at the IEEE Annual Congress on Artificial Intelligence of Things 2026 (IEEE AIoT 2026).",
         summary:
           "Presents the complete ROS 2/Open-RMF pipeline, 63-dimensional dispatching MDP, masked 12-token attention encoder, and a shared-pipeline comparison with PPO, A2C, DQN, greedy, and round-robin scheduling.",
-        href: "docs/Attn_PPO_Paper_Draft (1).pdf"
+        href: "docs/Attn_PPO_Paper_Draft (1).pdf",
+        acceptance: {
+          label: "IEEE AIoT accepted papers · #60",
+          href: "https://ieee-aiot.org/2026/accepted-papers.php"
+        }
       }
     ],
     figuresHeading: "System and evidence",
@@ -171,14 +176,17 @@ const ENTRIES = [
   },
   {
     id: "autonomous-perception",
+    date: "Grades 11–12",
     kind: "experience",
-    title: "Dynamic Expert Routing for Multi-Task Vision (GiT)",
+    title: "Autonomous Driving Perception and Multi-Task Vision",
     role: "Research Assistant",
     org: "UNT Autonomous-Driving Perception Project",
     image: "images/gitbev.png",
     blurb:
-      "Extends GiT, a generalist vision model, with task-conditioned dual-expert routing across detection, segmentation, captioning, and grounding. Studies when tasks should share representations versus separate pathways, including KoLeo-based feature separation, routing visualizations, and ablations.",
+      "I compared one-camera and six-camera vehicle detection, analyzed how input order affected three vision models trained on 20,000 COCO images, and studied how GiT shares features across tasks.",
     tags: [
+      "MMDetection",
+      "COCO",
       "GiT",
       "Multi-task learning",
       "Expert routing",
@@ -189,22 +197,29 @@ const ENTRIES = [
     ],
     links: [],
     overview: [
-      "Learning When to Share: Dynamic Expert Routing for Multi-Task Vision in GiT builds on GiT, a generalist vision model, to ask when tasks such as object detection, instance segmentation, semantic segmentation, image captioning, and visual grounding should share knowledge and when they should use different computational pathways.",
-      "The project develops a dynamic, task-conditioned dual-expert routing architecture and evaluates whether feature-separation methods such as KoLeo can produce meaningful expert specialization. Analysis includes carefully aligned baselines, loss-curve studies, routing visualization, feature-distance measurements, and ablation experiments.",
-      "Preliminary findings suggest that simply increasing the distance between expert representations does not necessarily improve performance, and that visual tasks may form distinct collaborative families. The work therefore explores routing mechanisms that adaptively select experts according to the current input and generation state, with the goal of reducing interference in multi-task learning."
+      "When a vision model predicts an object’s horizontal position, does it matter which clues it receives first? I plotted learning curves for three models trained on 20,000 COCO images to see how the order of the inputs affected learning.",
+      "Giving the model the object’s vertical position before its height reduced late-stage training loss by 21.9% for Mamba-VL and 9.1% for GiT. DeepSeek-VL2-Tiny showed little change.",
+      "In a separate study, our team looked at how GiT shares features across object detection, segmentation, captioning, and visual grounding."
     ],
     details: [
       {
-        heading: "Problem and motivation",
+        heading: "Vehicle detection with one or six cameras",
+        points: [
+          "I helped build an MMDetection pipeline that used occupancy modeling to locate nearby vehicles in camera images.",
+          "I compared detection stability and system complexity when the pipeline used a single camera view and when it used six."
+        ]
+      },
+      {
+        heading: "When should vision tasks share features?",
         points: [
           "Multi-task vision training can help related tasks transfer representation, but shared parameters also create interference when tasks need different features or decoding behavior.",
           "GiT provides a single backbone for diverse vision-and-language outputs; the research question is how to route computation so collaboration happens where it helps and separation happens where it hurts."
         ]
       },
       {
-        heading: "Methods",
+        heading: "Dynamic expert routing in GiT",
         points: [
-          "Implemented a task-conditioned dual-expert routing module on top of GiT so each forward pass can allocate features to one of two expert pathways based on task context and model state.",
+          "Our team implemented a task-conditioned dual-expert routing module on top of GiT so each forward pass can allocate features to one of two expert pathways based on task context and model state.",
           "Compared routing-only designs against feature-separation objectives such as KoLeo, with baselines matched on capacity and training schedule so observed differences trace to routing and regularization rather than setup drift.",
           "Tracked training dynamics with loss curves, expert-usage and routing maps, and pairwise feature-distance statistics to connect specialization patterns with downstream metrics."
         ]
@@ -220,8 +235,8 @@ const ENTRIES = [
       {
         heading: "My contribution",
         points: [
-          "Ran model experiments, analyzed training and evaluation logs, and built visualizations that support hypothesis testing rather than one-off result plots.",
-          "Helped formulate concrete research questions—for example, when KoLeo helps routing versus when it only decorrelates features—and tested them against the empirical evidence from ablations and baselines."
+          "I ran experiments, analyzed training and evaluation logs, and plotted how often each task used each expert.",
+          "I helped test whether KoLeo improved task accuracy or simply pushed the two sets of features farther apart."
         ]
       }
     ],
@@ -229,6 +244,7 @@ const ENTRIES = [
   },
   {
     id: "stem-bridge",
+    date: "Grade 10",
     kind: "experience",
     layout: "stem-rich",
     title: "Wind-Turbine Condition Monitoring",
@@ -237,7 +253,7 @@ const ENTRIES = [
     image: "images/utdwind.png",
     imageFit: "contain",
     blurb:
-      "Team project at UT Dallas: graded generator inter-turn short circuits from three-phase current and discrete-Meyer wavelet coefficients. On clean simulated signals, LSTM and GRU both reached 100% test accuracy; noise at SNR 10 dropped validation F1 to 46.3%.",
+      "I helped test an LSTM model that classified three levels of generator winding faults. Validation accuracy fell from 100% on clean signals to 46% with noise at a signal-to-noise ratio of 10. Our team won the Best Science Education Award.",
     tags: ["LSTM", "GRU", "2D CNN", "DWT", "Python"],
     links: [
       {
@@ -372,13 +388,14 @@ const ENTRIES = [
   /* ------------------------------ PROJECTS ------------------------------ */
   {
     id: "ekdrone",
+    date: "Grades 11–12",
     kind: "project",
     title: "EkDrone Racing UAV",
-    role: "Hardware and Flight Lead",
+    role: "Hardware Lead and Pilot",
     org: "EkDrone Racing UAV Project · TAMS / UNT",
     image: "images/racingdrone2.png",
     blurb:
-      "Four-person team engineering a micro-class racing quad to challenge the Guinness World Records for battery-powered RC quadcopter speed—targeting on the order of 400 km/h (250 mph)—with wing-informed structure, propeller aerodynamics, and a compact FPV avionics stack.",
+      "I led hardware integration for our four-person racing drone team and piloted the first flight. Our long-term speed target is about 400 km/h (250 mph).",
     tags: [
       "FPV",
       "Aerodynamics",
@@ -388,8 +405,9 @@ const ENTRIES = [
     ],
     links: [],
     overview: [
-      "Our team is dedicated to pushing the limits of aerial technology. Our primary goal is to break the world record for drone speed in the quadcopter form factor, setting a new benchmark for performance and engineering innovation. Along the way, we aim to share what we learn. In the future, we plan to educate and inspire the next generation of creators, bringing drone knowledge to local communities, students, and anyone passionate about flight.",
-      "We combine aerospace structure and airfoil work, computer-engineering hardware integration, and flight-control software. The near-term focus is the Guinness categories for fastest speed by a battery-powered RC quadcopter and fastest speed by an RC micro drone (quadcopter), with outreach tied to the UNT and TAMS communities."
+      "I built a racing quadrotor with three teammates at TAMS. I checked that our components would work together, wired the electronics, and configured the radio receiver.",
+      "After watching me practice in the simulator, my teammates suggested limiting the drone’s power. We connected the control board to a computer and set a power limit in the board’s app. I ran the preflight checks and piloted our first flight.",
+      "Our long-term goal is to challenge the speed record for a battery-powered RC quadcopter. We’re studying how the frame, propellers, and electronics affect drag and stability as we work toward a target of about 400 km/h (250 mph)."
     ],
     details: [
       {
@@ -415,16 +433,14 @@ const ENTRIES = [
           "Propeller thrust uses static and dynamic models (including the empirical dynamic-thrust formulation from electricrcaircraftguy.com) to bracket RPM, pitch, and forward speed before bench tests.",
           "Open research questions on our sensitivity list: push–pull motor installation drag (on the order of 0.3 N per motor), fin drag and directional stability, whole-airframe drag buildup, and propeller design sweeps (axial bend, sweep, blade count, and angle of attack at target speed).",
           "Literature on 3D-printed micro-propeller roughness suggests measurable thrust gain and power reduction at matched Reynolds number—another knob in the design space alongside conventional pitch and diameter trades.",
-          "Future flight-software scripts include auto-hover and straight-line assist modes to make high-speed trim and range testing repeatable once the prototype is airborne."
+          "We plan to test auto-hover and straight-line assistance to make future flight tests easier to repeat."
         ]
       },
       {
-        heading: "Hardware, flight operations, and outreach",
+        heading: "Flight testing and outreach",
         points: [
-          "Built the racing drone with three teammates. I lead hardware integration, component compatibility checks, and receiver and transmitter tuning.",
-          "Balance power-to-weight and flight gains for high-speed flight using racing-grade materials and 3D-printed parts informed by fluid-dynamics simulation and the structural CAD.",
-          "Author and run a pre-flight risk checklist, manage flight operations, and conduct maiden-flight milestones after the team verifies the system.",
-          "Longer-term outreach includes STEM partnerships (for example AIAA volunteer channels), low-cost educational airplane kits for schools, and documenting the build for sponsors and campus collaborators."
+          "I tuned the controls to test how the drone responded to steering inputs.",
+          "We plan to share our build notes with other students and explore low-cost airplane kits for local schools."
         ]
       }
     ],
@@ -463,13 +479,14 @@ const ENTRIES = [
   },
   {
     id: "UAV",
+    date: "Grades 11–12",
     kind: "project",
     title: "Quadrotor Platform for Autonomous Navigation",
-    role: "Hardware Integration and Autonomy Architecture",
-    org: "Research UAV platform",
+    role: "Independent Drone Builder",
+    org: "Autonomous Navigation Project",
     image: "images/drone1.jpg",
     blurb:
-      "Built a hardware-integrated quadrotor with a Jetson companion computer, depth camera, and PX4-capable flight stack. ROS 2/EGO-Planner integration and closed-loop autonomy remain in development.",
+      "I independently built a quadrotor with a depth camera, a Jetson onboard computer, and a PX4-capable flight controller. I plan to use it to study autonomous navigation.",
     tags: [
       "PX4",
       "Jetson",
@@ -479,8 +496,8 @@ const ENTRIES = [
     ],
     links: [],
     overview: [
-      "This project is a hardware-integrated quadrotor platform for future autonomous-navigation experiments. The airframe carries a depth camera and a Jetson companion computer; an NxIPX4v2 flight controller is intended to provide low-level stabilization and motor control.",
-      "We designed the platform in two layers: a power and avionics architecture (main bus, DC–DC conversion, short-circuit protection, RC link, and companion computer) and a PX4 wiring stack on a 2–6S power distribution board with four ESC outputs, an M1430 GPS module, and an IMU on the NxIPX4v2 flight controller.",
+      "I built this quadrotor independently, separate from our EkDrone racing project. I mounted a depth camera at the front and a Jetson companion computer in the center of the frame. My goal is to study how the drone can use depth measurements to plan a path around obstacles.",
+      "The hardware is assembled. I still need to integrate the navigation software and test whether the drone can follow a planned path on its own.",
       "The planned software architecture keeps low-level stabilization and motor control on PX4, while ROS 2 on the Jetson would handle sensor processing, state estimation, and offboard commands. EGO-Planner is intended to generate obstacle-aware trajectories after integration."
     ],
     details: [
@@ -554,16 +571,17 @@ const ENTRIES = [
   },  
   {
     id: "wing-washout",
+    date: "Grade 10",
     kind: "project",
     title: "Wing Washout Aerodynamics Study",
-    role: "Student Researcher",
-    org: "Jasper High School · school science fair",
+    role: "Team Researcher",
+    org: "Jasper High School Science Fair",
     image: "images/wash.jpg",
     blurb:
-      "A 21-case ANSYS Fluent study of a simplified 737-derived half-wing: 0°, 3°, or 5° washout across seven angles of attack at Mach 0.6. More washout delayed or limited wingtip separation, while its effect on lift-to-drag ratio depended on angle of attack.",
+      "We simulated a simplified Boeing 737 half-wing in ANSYS Fluent. Across 21 cases, we compared 0°, 3°, and 5° of wing twist at seven angles of attack. More twist delayed or limited airflow separation near the wingtip.",
     tags: ["ANSYS Fluent", "SST k-omega", "CFD", "Aerodynamics"],
     overview: [
-      "I presented this work at the Jasper High School science fair. The study asks how adding geometric washout to a simplified swept half-wing changes wingtip separation and force coefficients across the tested range.",
+      "I presented our simulations at the Jasper High School science fair. We wanted to know whether twisting the outer part of a wing downward could delay wingtip stall and how that change would affect the lift-to-drag ratio.",
       "Geometry follows a simplified half-wing: root chord 4.9 m, tip chord 1.25 m, semi-span 10.44 m, and quarter-chord sweep 25°. Type 1 sections match the root airfoil (cuts at 3 m); Type 2 sections at 7 m and 10 m use a different-camber airfoil, which acts like built-in aerodynamic twist. On top of that, the outboard section is set to 0°, 3°, or 5° geometric washout while the root reference section remains unchanged.",
       "Cases are named 737-rootTip-angleOfAttack, e.g. 737-0-12 is 0° tip twist at 12° angle of attack and 737-5-18 is 5° tip twist at 18°. Angle of attack runs 0°–18° in 3° steps. Each case saves static pressure, velocity, and velocity vectors on the symmetry plane and on cuts 3 m, 7 m, and 10 m from the root."
     ],
@@ -572,7 +590,7 @@ const ENTRIES = [
         kicker: "Project report",
         title: "Aerodynamic Properties of the Wing Washout Design",
         authors: "Tianyu Lu and Jingrui Duan",
-        pages: 29,
+        pages: 25,
         summary:
           "Full geometry and solver setup, force results for all 21 simulated configurations, spanwise contour analysis, discussion, and bibliography.",
         href: "docs/WingWashoutProjectReport.pdf"

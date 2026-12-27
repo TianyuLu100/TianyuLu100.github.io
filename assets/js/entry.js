@@ -256,6 +256,14 @@
     download.setAttribute("download", "");
     actions.appendChild(download);
 
+    if (doc.acceptance) {
+      const listing = el("a", "btn btn-ghost", doc.acceptance.label);
+      listing.href = doc.acceptance.href;
+      listing.target = "_blank";
+      listing.rel = "noopener";
+      actions.appendChild(listing);
+    }
+
     info.appendChild(actions);
     card.appendChild(info);
 
