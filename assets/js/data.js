@@ -151,7 +151,7 @@ const ENTRIES = [
           "Accepted at the IEEE Annual Congress on Artificial Intelligence of Things 2026 (IEEE AIoT 2026).",
         summary:
           "Presents the complete ROS 2/Open-RMF pipeline, 63-dimensional dispatching MDP, masked 12-token attention encoder, and a shared-pipeline comparison with PPO, A2C, DQN, greedy, and round-robin scheduling.",
-        href: "docs/Attn_PPO_Paper_Draft (1).pdf",
+        href: "docs/Paper.pdf",
         acceptance: {
           label: "IEEE AIoT accepted papers · #60",
           href: "https://ieee-aiot.org/2026/accepted-papers.php"
