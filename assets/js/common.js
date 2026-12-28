@@ -32,7 +32,16 @@ function makeThumb(entry, className) {
 
   const img = el("img");
   img.src = entry.image;
-  img.alt = entry.title;
+  img.alt = entry.imageAlt || entry.title;
+  if (entry.companionImage) {
+    box.classList.add("paired-thumb");
+    const before = el("img");
+    before.src = entry.companionImage;
+    before.alt = "";
+    before.loading = "lazy";
+    before.decoding = "async";
+    box.appendChild(before);
+  }
   img.loading = "lazy";
   img.decoding = "async";
   img.addEventListener("error", () => {

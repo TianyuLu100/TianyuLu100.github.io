@@ -151,7 +151,7 @@ const ENTRIES = [
           "Accepted at the IEEE Annual Congress on Artificial Intelligence of Things 2026 (IEEE AIoT 2026).",
         summary:
           "Presents the complete ROS 2/Open-RMF pipeline, 63-dimensional dispatching MDP, masked 12-token attention encoder, and a shared-pipeline comparison with PPO, A2C, DQN, greedy, and round-robin scheduling.",
-        href: "docs/Paper.pdf",
+        href: "docs/Attn_PPO_Paper_Draft (1).pdf",
         acceptance: {
           label: "IEEE AIoT accepted papers · #60",
           href: "https://ieee-aiot.org/2026/accepted-papers.php"
@@ -393,85 +393,84 @@ const ENTRIES = [
     title: "EkDrone Racing UAV",
     role: "Hardware Lead and Pilot",
     org: "EkDrone Racing UAV Project · TAMS / UNT",
-    image: "images/racingdrone2.png",
+    layout: "build",
+    image: "images/ekdrone/prototype.webp",
+    imageAlt: "Assembled EkDrone quadrotor standing on a digital scale showing 280.5 g",
+    imageCaption: "The assembled prototype weighed 280.5 g in this configuration.",
+    companionImage: "images/ekdrone/airframe-parts.webp",
     blurb:
-      "I led hardware integration for our four-person racing drone team and piloted the first flight. Our long-term speed target is about 400 km/h (250 mph).",
-    tags: [
-      "FPV",
-      "Aerodynamics",
-      "CAD",
-      "Propeller design",
-      "Flight testing"
-    ],
-    links: [],
+      "I led hardware integration for a four-person racing drone team. I wired the four motors to the control board, configured the receiver, and piloted the first flight.",
+    tags: ["3D printing", "CAD", "Electronics", "FPV", "Flight testing"],
     overview: [
-      "I built a racing quadrotor with three teammates at TAMS. I checked that our components would work together, wired the electronics, and configured the radio receiver.",
-      "After watching me practice in the simulator, my teammates suggested limiting the drone’s power. We connected the control board to a computer and set a power limit in the board’s app. I ran the preflight checks and piloted our first flight.",
-      "Our long-term goal is to challenge the speed record for a battery-powered RC quadcopter. We’re studying how the frame, propellers, and electronics affect drag and stability as we work toward a target of about 400 km/h (250 mph)."
+      "Four sets of motor wires meet at one small board in the center of our racing drone. My job was to fit that board, the receiver, and the power leads inside the narrow shell.",
+      "I built EkDrone with three teammates at TAMS. I checked component compatibility, wired the electronics, and configured the ExpressLRS receiver to work with our RadioMaster TX16S transmitter.",
+      "After watching me practice in the simulator, my teammates suggested limiting the power for our first flight. We connected the control board to a computer and set a power limit in the board’s app. I ran the preflight checks and piloted our first flight."
     ],
     details: [
       {
-        heading: "Aerodynamics and structure",
+        heading: "From a print layout to individual parts",
         points: [
-          "Prioritize stability at extreme speed—earlier record attempts in our research failed when the frame could not stay controllable, so the four-rotor support structure is being shaped like a lifting surface rather than a bare cross arm.",
-          "Airfoil and planform studies draw on NACA and Eppler families (for example NACA 633018 and FX 63-137) with CFD and hand sketches that explore blended bodies, fin placement, and boundary-layer management on the nose and fuselage.",
-          "Manufacturing targets include faster builds (on the order of a few days for printed propellers and main body), carbon-fiber fits where stiffness matters, and optional riblet or surface-roughness treatments on micro-propellers after published thrust-stand studies."
+          "The resin-print preview shows the curved shells raised above the build plate on thin supports. The parts photo shows how the long central shell separates into sections.",
+          "To keep the front profile small, we studied how the shell could taper around the electronics. We also sketched wing-shaped rotor supports and compared airfoil profiles in our design studies."
+        ],
+        photos: [
+          {
+            src: "images/ekdrone/resin-layout.webp",
+            alt: "Resin slicer preview of purple shell sections and smaller parts on support structures",
+            caption: "Resin print layout with supports under the curved surfaces.",
+            fit: "contain"
+          },
+          {
+            src: "images/ekdrone/airframe-parts.webp",
+            alt: "Black body sections, open frame, small mounts, and an X-shaped piece laid out in rows",
+            caption: "The central shell, frame, and smaller fittings laid out separately."
+          }
         ]
       },
       {
-        heading: "Propulsion, avionics, and packaging",
+        heading: "Inside the printer",
         points: [
-          "Control link: RadioMaster TX16S (EdgeTX) transmitter with an ExpressLRS receiver on the airframe; flight stack centers on a combined flight-controller and ESC board sized for high-RPM micro motors.",
-          "Power train: 6S 650 mAh high-discharge LiPo (XT30), Flash Hobby Arthur 1408 2800 KV class motors, low-ESR bulk capacitors, and 18 AWG / 26 AWG harnessing following FPV wiring practice.",
-          "Video and telemetry: micro FPV camera, 5.8 GHz VTX (Rush Tank Solo class), RHCP antenna, and goggles for chase viewing.",
-          "Pack electronics to minimize frontal area when viewed from ahead while keeping cable runs short—length is traded against drag and center-of-mass placement in the CAD body."
+          "We went through several failed prints while building the drone. These two views show our QIDI Plus4 filament printer. It feeds plastic through a heated nozzle to build a part one layer at a time.",
+          "In the overhead photo, the white tube guides filament to the print head. The black cable curves alongside it as the carriage moves across the bed."
+        ],
+        photos: [
+          {
+            src: "images/ekdrone/printer-front.webp",
+            alt: "Front view inside a QIDI Plus4 printer with the print head above the textured build plate",
+            caption: "Front view of the print head and build plate."
+          },
+          {
+            src: "images/ekdrone/printer-top.webp",
+            alt: "Overhead view of the printer with a curved white filament tube and black cable leading to the print head",
+            caption: "Overhead view of the filament feed and carriage."
+          }
         ]
       },
       {
-        heading: "Propeller modeling and test plan",
+        heading: "Wiring and first-person view",
         points: [
-          "Propeller thrust uses static and dynamic models (including the empirical dynamic-thrust formulation from electricrcaircraftguy.com) to bracket RPM, pitch, and forward speed before bench tests.",
-          "Open research questions on our sensitivity list: push–pull motor installation drag (on the order of 0.3 N per motor), fin drag and directional stability, whole-airframe drag buildup, and propeller design sweeps (axial bend, sweep, blade count, and angle of attack at target speed).",
-          "Literature on 3D-printed micro-propeller roughness suggests measurable thrust gain and power reduction at matched Reynolds number—another knob in the design space alongside conventional pitch and diameter trades.",
-          "We plan to test auto-hover and straight-line assistance to make future flight tests easier to repeat."
+          "The central board combines the flight controller and electronic speed controllers. In the photo, the motor wires run out to either side, the receiver sits above the board, and the power connector is below it.",
+          "The receiver picks up steering commands from the transmitter. A separate 5.8 GHz video link sends the camera feed to the pilot’s first-person view (FPV) goggles."
+        ],
+        photos: [
+          {
+            src: "images/ekdrone/electronics.webp",
+            alt: "Four motors wired to a central board with a two-antenna receiver above and yellow power connectors below",
+            caption: "The electronics outside the frame, with all four motor connections visible."
+          },
+          {
+            src: "images/ekdrone/fpv-goggles.webp",
+            alt: "Black FPV headset with a flat square antenna and a smaller rounded antenna",
+            caption: "FPV goggles with two antennas for receiving the camera feed."
+          }
         ]
       },
       {
-        heading: "Flight testing and outreach",
+        heading: "Flight testing and next steps",
         points: [
           "I tuned the controls to test how the drone responded to steering inputs.",
-          "We plan to share our build notes with other students and explore low-cost airplane kits for local schools."
-        ]
-      }
-    ],
-    figuresHeading: "Design studies and validation",
-    figures: [
-      {
-        src: "images/ekdrone/doc-2-image4.jpg",
-        wide: true,
-        alt: "Notebook sketches of drone airframes, wings, and boundary-layer notes",
-        caption:
-          "Early notebook concepts: blended lifting bodies, multi-rotor layouts, and boundary-layer notes on the nose and fuselage.",
-        text: [
-          "Sketches explore wing-shaped rotor supports and “advanced” versus pictorial layouts before the team locked manufacturing-friendly geometry in CAD."
-        ]
-      },
-      {
-        src: "images/ekdrone/doc-4-image1.png",
-        alt: "Table of nose-shape wind-tunnel drag measurements at about 39 mph",
-        caption:
-          "Nose-shape drag comparison at ~39 mph and 72 °F; long elliptical profile measured the lowest drag in the sweep.",
-        text: [
-          "The table motivated a sharper but still elliptical forward section instead of a blunt cylinder, which measured roughly twice the drag of the best shape in the same tunnel run."
-        ]
-      },
-      {
-        src: "images/ekdrone/doc-1-image2.png",
-        alt: "Dynamic thrust equation for propellers relating RPM, diameter, pitch, and forward airspeed",
-        caption:
-          "Dynamic thrust model used to bracket propeller RPM, diameter, and pitch before bench and thrust-stand experiments.",
-        text: [
-          "We use the expanded and simplified forms to sanity-check motor and prop choices against target airspeed, then refine with measured thrust-stand data on printed props."
+          "Our long-term speed target is about 400 km/h (250 mph). We are studying how the shape of the rotor supports, the propellers, and the placement of the electronics affect drag and stability.",
+          "We plan to test auto-hover and straight-line assistance to make future flight tests easier to repeat. We also plan to share our build notes with other students."
         ]
       }
     ],

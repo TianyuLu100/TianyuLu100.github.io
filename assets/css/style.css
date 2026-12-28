@@ -1014,3 +1014,64 @@ a.pill:hover .arrow {
     order: 2;
   }
 }
+
+/* Portrait pairs on the EkDrone card and build page */
+.card .thumb.paired-thumb {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 3px;
+}
+.paired-thumb img { min-width: 0; min-height: 0; }
+.card:hover .thumb.paired-thumb img { transform: none; }
+.entry-body.build-story { display: block; padding-top: 0; }
+.build-intro, .build-section, .build-pair { display: grid; }
+.build-intro, .build-section { gap: clamp(28px, 4vw, 58px); }
+.build-intro {
+  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  align-items: center;
+}
+.build-story h2 { font-size: clamp(23px, 2.5vw, 30px); margin-bottom: 18px; }
+.build-section {
+  grid-template-columns: minmax(0, 39fr) minmax(0, 61fr);
+  margin-top: 46px;
+  padding-top: 46px;
+}
+.build-copy p { color: var(--ink-soft); max-width: 65ch; }
+.build-copy p:last-child, .build-story .tags { margin-bottom: 0; }
+.build-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(12px, 1.6vw, 20px);
+}
+.build-photo { margin: 0; min-width: 0; }
+.build-photo a {
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--surface);
+}
+.build-photo a.fit { background: #222; }
+.build-photo img { width: 100%; height: 100%; object-fit: contain; }
+.build-photo figcaption {
+  margin-top: 10px;
+  font: 14px/1.5 var(--sans);
+  color: var(--ink-soft);
+}
+@media (max-width: 850px) {
+  .build-section { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .build-intro { align-items: start; }
+  .build-intro .entry-lede p { font-size: 18px; }
+}
+@media (max-width: 690px) {
+  .build-intro { grid-template-columns: minmax(0, 1fr); }
+  .build-intro .build-photo { width: min(100%, 360px); justify-self: center; }
+  .build-section { margin-top: 30px; padding-top: 30px; }
+  .build-photo figcaption { font-size: 13px; }
+}
+@media (max-width: 480px) {
+  .build-pair { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .build-photo a.fit { aspect-ratio: 932 / 801; }
+}

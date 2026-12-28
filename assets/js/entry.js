@@ -91,7 +91,8 @@
 
   /* No placeholder here: if the image is missing the banner is simply
      dropped rather than leaving an empty frame. */
-  if (entry.image) {
+  const isBuild = entry.layout === "build";
+  if (entry.image && !isBuild) {
     const hero = el(
       "figure",
       entry.imageFit === "contain" ? "entry-hero is-contain" : "entry-hero"
@@ -111,7 +112,36 @@
 
   const lede = el("div", "entry-lede");
   (entry.overview || []).forEach((p) => lede.appendChild(el("p", null, p)));
-  main.appendChild(lede);
+  // Keep portrait photos uncropped and let readers open the full image.
+  function buildPhoto(photo, primary = false) {
+    const figure = el("figure", "build-photo");
+    const link = el("a", photo.fit === "contain" ? "fit" : null);
+    link.href = photo.src;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.title = "Open full-size image";
+    const image = el("img");
+    image.src = photo.src;
+    image.alt = photo.alt;
+    image.loading = primary ? "eager" : "lazy";
+    link.appendChild(image);
+    figure.appendChild(link);
+    figure.appendChild(el("figcaption", null, photo.caption));
+    return figure;
+  }
+
+  if (isBuild) {
+    body.classList.add("build-story");
+    const intro = el("div", "build-intro");
+    intro.appendChild(buildPhoto({
+      src: entry.image, alt: entry.imageAlt, caption: entry.imageCaption
+    }, true));
+    lede.appendChild(tagList(entry.tags));
+    intro.appendChild(lede);
+    main.appendChild(intro);
+  } else {
+    main.appendChild(lede);
+  }
 
   /* The paper follows the opening paragraphs and comes before the detail
      sections: read the summary, then the document itself, then the
@@ -135,7 +165,19 @@
 
   (entry.details || []).forEach((section) => {
     const s = el("section", "entry-section");
-    s.appendChild(el("h3", null, section.heading));
+    if (section.photos) {
+      s.classList.add("build-section");
+      const text = el("div", "build-copy");
+      text.appendChild(el("h2", null, section.heading));
+      section.points.forEach((point) => text.appendChild(el("p", null, point)));
+      const photos = el("div", "build-pair");
+      section.photos.forEach((photo) => photos.appendChild(buildPhoto(photo)));
+      s.appendChild(text);
+      s.appendChild(photos);
+      main.appendChild(s);
+      return;
+    }
+    s.appendChild(el(isBuild ? "h2" : "h3", null, section.heading));
     const ul = el("ul");
     (section.points || []).forEach((pt) => ul.appendChild(el("li", null, pt)));
     s.appendChild(ul);
@@ -364,7 +406,7 @@
 
   const side = el("aside", "entry-side");
 
-  if (entry.tags && entry.tags.length) {
+  if (!isBuild && entry.tags && entry.tags.length) {
     const block = el("div", "side-block");
     block.appendChild(el("h4", null, "Tools & topics"));
     block.appendChild(tagList(entry.tags));
