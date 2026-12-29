@@ -92,7 +92,7 @@
   /* No placeholder here: if the image is missing the banner is simply
      dropped rather than leaving an empty frame. */
   const isBuild = entry.layout === "build";
-  if (entry.image && !isBuild) {
+  if (entry.image && !isBuild && !entry.orderStudy) {
     const hero = el(
       "figure",
       entry.imageFit === "contain" ? "entry-hero is-contain" : "entry-hero"
@@ -141,6 +141,54 @@
     main.appendChild(intro);
   } else {
     main.appendChild(lede);
+  }
+
+  // Compare the same field within each model. Each model had its own training window.
+  if (entry.orderStudy) {
+    body.classList.add("perception-body");
+    const study = el("section", "order-study");
+    study.appendChild(el("h2", null, "Two orders, one prediction"));
+    study.appendChild(el("p", "order-key", "The image and object class stay fixed. The model receives two labels, then predicts horizontal position (x)."));
+    const orders = el("div", "field-orders");
+    for (const [label, a, b] of [["B", "height", "vertical position"], ["C", "vertical position", "height"]]) {
+      const line = el("div", "field-sequence");
+      line.appendChild(el("strong", null, label));
+      for (const field of [a, b, "x"]) {
+        if (field !== a) line.appendChild(el("span", "field-arrow", "→"));
+        const cls = field === "height" ? "field-h" : field === "x" ? "field-x" : "field-y";
+        line.appendChild(el("span", cls, field));
+      }
+      orders.appendChild(line);
+    }
+    study.appendChild(orders);
+    study.appendChild(el("h3", null, "Reduction in late-training loss from B to C"));
+    study.appendChild(el("p", "order-hint", "Select a model to see both loss values and the training window."));
+    entry.orderStudy.models.forEach((model) => {
+      const change = 100 * (model.heightFirst - model.verticalFirst) / model.heightFirst;
+      const item = el("details", "order-result");
+      const summary = el("summary");
+      summary.appendChild(el("span", "order-model", model.name));
+      const track = el("span", "order-track");
+      track.setAttribute("aria-hidden", "true");
+      const bar = el("span", "order-bar");
+      bar.style.width = (change / 25 * 100) + "%";
+      track.appendChild(bar);
+      summary.appendChild(track);
+      summary.appendChild(el("strong", null, change.toFixed(model.digits) + "%"));
+      item.appendChild(summary);
+      const data = el("div", "order-values");
+      data.appendChild(el("span", null, "B · Height first  " + model.heightFirst));
+      data.appendChild(el("span", null, "C · Vertical position first  " + model.verticalFirst));
+      data.appendChild(el("span", null, "Optimizer updates " + model.window));
+      item.appendChild(data);
+      study.appendChild(item);
+    });
+    study.appendChild(el("p", "order-note", "Each bar uses a 0–25% scale. Loss is the negative log-likelihood of the correct horizontal coordinate, in nats per foreground query. A lower loss means the model assigned more probability to the correct value. Each percentage uses that model’s height-first loss as its baseline."));
+    const source = el("p", "order-source", "Based on Figure 2 and Table 1 of ");
+    source.appendChild(el("cite", null, entry.orderStudy.source));
+    source.appendChild(document.createTextNode(" (internal research draft, p. 3)."));
+    study.appendChild(source);
+    main.appendChild(study);
   }
 
   /* The paper follows the opening paragraphs and comes before the detail

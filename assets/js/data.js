@@ -151,7 +151,7 @@ const ENTRIES = [
           "Accepted at the IEEE Annual Congress on Artificial Intelligence of Things 2026 (IEEE AIoT 2026).",
         summary:
           "Presents the complete ROS 2/Open-RMF pipeline, 63-dimensional dispatching MDP, masked 12-token attention encoder, and a shared-pipeline comparison with PPO, A2C, DQN, greedy, and round-robin scheduling.",
-        href: "docs/Paper.pdf",
+        href: "docs/Attn_PPO_Paper_Draft (1).pdf",
         acceptance: {
           label: "IEEE AIoT accepted papers · #60",
           href: "https://ieee-aiot.org/2026/accepted-papers.php"
@@ -180,64 +180,47 @@ const ENTRIES = [
     kind: "experience",
     title: "Autonomous Driving Perception and Multi-Task Vision",
     role: "Research Assistant",
-    org: "UNT Autonomous-Driving Perception Project",
-    image: "images/gitbev.png",
+    org: "University of North Texas · Autonomous Driving Perception Project",
+    image: "images/perception-order.svg",
+    imageAlt: "Late-training loss fell by 21.9% for Mamba-VL and 9.1% for GiT, with little change for DeepSeek-VL2-Tiny.",
+    imageFit: "contain",
     blurb:
-      "I compared one-camera and six-camera vehicle detection, analyzed how input order affected three vision models trained on 20,000 COCO images, and studied how GiT shares features across tasks.",
-    tags: [
-      "MMDetection",
-      "COCO",
-      "GiT",
-      "Multi-task learning",
-      "Expert routing",
-      "KoLeo",
-      "Object detection",
-      "Segmentation",
-      "Visual grounding"
-    ],
-    links: [],
+      "I compared learning curves for three models trained on 20,000 COCO images. Giving vertical position before height reduced late-stage training loss by 21.9% for Mamba-VL and 9.1% for GiT.",
+    tags: ["Computer vision", "COCO", "Autoregressive models", "MMDetection", "Multi-task learning"],
     overview: [
-      "When a vision model predicts an object’s horizontal position, does it matter which clues it receives first? I plotted learning curves for three models trained on 20,000 COCO images to see how the order of the inputs affected learning.",
-      "Giving the model the object’s vertical position before its height reduced late-stage training loss by 21.9% for Mamba-VL and 9.1% for GiT. DeepSeek-VL2-Tiny showed little change.",
-      "In a separate study, our team looked at how GiT shares features across object detection, segmentation, captioning, and visual grounding."
+      "A model sees a street photo and knows it’s looking for a car. We give it the height and vertical position of the box around the car. If we swap those two clues, does the model get better at predicting the box’s horizontal position?",
+      "At UNT, I plotted and compared learning curves for three vision models trained on the same 20,000 COCO images. When vertical position came before height, late-stage training loss for horizontal position fell by 21.9% for Mamba-VL and 9.1% for GiT. For DeepSeek-VL2-Tiny, the two curves nearly overlapped."
     ],
+    orderStudy: {
+      source: "When Equivalent Information Is Not Equally Learnable: Order Sensitivity in Autoregressive Models",
+      models: [
+        { name: "Mamba-VL", heightFirst: "0.293108", verticalFirst: "0.228920", window: "480,000–500,000", digits: 2 },
+        { name: "GiT", heightFirst: "0.137338", verticalFirst: "0.124901", window: "180,000–200,000", digits: 2 },
+        { name: "DeepSeek-VL2-Tiny", heightFirst: "4.591993", verticalFirst: "4.591548", window: "48,496–50,496", digits: 4 }
+      ]
+    },
     details: [
       {
-        heading: "Vehicle detection with one or six cameras",
+        heading: "What the learning curves show",
         points: [
-          "I helped build an MMDetection pipeline that used occupancy modeling to locate nearby vehicles in camera images.",
-          "I compared detection stability and system complexity when the pipeline used a single camera view and when it used six."
+          "The models received the same image and correct labels in both orders. Each model predicted horizontal position last. Swapping the labels changed the sequence without giving the model any new information.",
+          "The result depended on when we measured it. In one separate Mamba-VL comparison, height first gave a lower loss after 200,000 updates. After 300,000 updates, vertical position first gave a lower loss.",
+          "These measurements describe how well each model fit one coordinate during training. They do not establish an improvement in vehicle detection on new images."
         ]
       },
       {
-        heading: "When should vision tasks share features?",
+        heading: "Related work at UNT",
         points: [
-          "Multi-task vision training can help related tasks transfer representation, but shared parameters also create interference when tasks need different features or decoding behavior.",
-          "GiT provides a single backbone for diverse vision-and-language outputs; the research question is how to route computation so collaboration happens where it helps and separation happens where it hurts."
+          "I helped build an MMDetection pipeline that used occupancy modeling to locate nearby vehicles. I compared detection stability and system complexity with one camera view and with six.",
+          "In a separate multi-task vision study, I analyzed training logs and visualized how GiT routed tasks such as detection and segmentation between two expert networks. Increasing the separation between their features did not consistently improve accuracy."
         ]
-      },
+      }
+    ],
+    figures: [
       {
-        heading: "Dynamic expert routing in GiT",
-        points: [
-          "Our team implemented a task-conditioned dual-expert routing module on top of GiT so each forward pass can allocate features to one of two expert pathways based on task context and model state.",
-          "Compared routing-only designs against feature-separation objectives such as KoLeo, with baselines matched on capacity and training schedule so observed differences trace to routing and regularization rather than setup drift.",
-          "Tracked training dynamics with loss curves, expert-usage and routing maps, and pairwise feature-distance statistics to connect specialization patterns with downstream metrics."
-        ]
-      },
-      {
-        heading: "Preliminary findings",
-        points: [
-          "Pushing expert representations farther apart in feature space did not reliably improve task accuracy; separation alone is not a sufficient training signal for useful specialization.",
-          "Tasks clustered into collaborative families—groups that benefited from shared experts—rather than requiring a fixed one-expert-per-task partition.",
-          "Input- and state-dependent routing is the more promising direction for limiting cross-task interference while preserving shared structure where tasks align."
-        ]
-      },
-      {
-        heading: "My contribution",
-        points: [
-          "I ran experiments, analyzed training and evaluation logs, and plotted how often each task used each expert.",
-          "I helped test whether KoLeo improved task accuracy or simply pushed the two sets of features farther apart."
-        ]
+        src: "images/gitbev.png",
+        alt: "Six street-level camera views with vehicle detections alongside an overhead representation of the scene.",
+        caption: "Six views of a street scene and the corresponding overhead view from the vehicle perception project."
       }
     ],
     gallery: []
