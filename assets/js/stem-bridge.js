@@ -26,8 +26,9 @@ function renderStemBridgePage(root, entry) {
         <span class="stem-kicker">2025 UT Dallas STEM Bridge · Group 11</span>
         <h1>Machine Learning-Enabled<br><span>Wind-Turbine Condition Monitoring</span></h1>
         <p class="stem-hero-lede">
-          Grading generator inter-turn short-circuit faults from high-resolution
-          three-phase current and discrete-wavelet features.
+          I worked with four teammates to test how well an LSTM could distinguish
+          three levels of generator winding faults. I presented our team’s poster
+          on how noise affected the model’s accuracy.
         </p>
         <div class="stem-stats" aria-label="Project highlights">
           <article class="stem-stat">

@@ -34,11 +34,13 @@ const SITE = {
   school: "TAMS, University of North Texas",
   email: "TianyuLu@my.unt.edu",
   github: "",
-  resume: "docs/TianyuLuResume.pdf?v=20261226",
+  resume: "docs/TianyuLuResume.pdf?v=20261229",
   about: [
     "I’m a student at the Texas Academy of Mathematics and Science (TAMS), a residential early-college program at the University of North Texas. I attended Jasper High School in Plano for grades 9 and 10, then enrolled at TAMS in August 2025. I expect to graduate in May 2027.",
-    "At Jasper, I started the school’s first physics club and coached our PhysicsBowl team to second place in Division 1, Region 11 (Texas). At TAMS, I lead weekly F=ma practice sessions and tutor fourth and fifth graders at Stephens Elementary.",
-    "I started my Himalaya channel in 2018 with recitations and English dubbing. In late 2025, I began writing and recording two engineering series. I’ve produced 26 episodes so far, 17 for Engineering Insights and 9 for Self-Driving Beginner’s Journal. The channel has over 17,000 plays across all recordings."
+    "I founded Jasper’s first physics club, recruited more than 60 members, and coached our PhysicsBowl team to second place in Division 1, Region 11 (Texas). At TAMS, I head Mu Alpha Theta’s Physics Competition Committee and lead weekly F=ma practice.",
+    "I started my Himalaya channel in 2018 with recitations and English dubbing. In late 2025, I began writing and recording two engineering series. I’ve produced 26 episodes so far, 17 for Engineering Insights and 9 for Self-Driving Beginner’s Journal. The channel has over 17,000 plays across all recordings.",
+    "At Stephens Elementary, I tutor about 20 fourth and fifth graders each week. I also organized MathFun, a workshop where students solved math problems through games. In ninth and tenth grade, I volunteered with AYLUS at park concession stands and helped pack books and meals for donation.",
+    "I played point guard in the UNT Open Basketball Tournament. I lift weights and run most days."
   ],
   skills: [
     {
@@ -79,7 +81,7 @@ const ENTRIES = [
     image: "images/yang-lab-results.svg",
     imageFit: "contain",
     blurb:
-      "I built a scheduler that assigns tasks from a simulated drone to three ground robots. In an airport simulation, the robots completed 20 tasks in 16% less time on average than with standard PPO. IEEE AIoT 2026 accepted my first-author paper on this work.",
+      "I built a scheduler that assigns tasks from a simulated drone to three ground robots. In an airport simulation, the robots completed 20 tasks in 16% less time on average than with standard PPO. My first-author paper on this work was presented at IEEE AIoT 2026.",
     tags: [
       "Attn-PPO",
       "ROS 2",
@@ -127,7 +129,7 @@ const ENTRIES = [
         heading: "Current results",
         points: [
           "Across the current aggregated RMF evaluation batch, Attn-PPO recorded 633.14 ± 12.68 s mean completion time and 0.76 ± 0.65 queue-count variance—the best fleet-level values among the six evaluated dispatchers.",
-          "Against PPO-MLP, Attn-PPO reduced mean completion time from 753.64 s to 633.14 s (16.0%) and queue-count variance from 2.22 to 0.76 (65.8%). It was also 16.7% faster than A2C, 33.5% faster than greedy, and 46.9% faster than round-robin in this batch.",
+          "Compared with the standard PPO model using the same 63 inputs (PPO-MLP-63D), Attn-PPO reduced mean completion time from 753.64 s to 633.14 s (16.0%) and queue-count variance from 2.22 to 0.76 (65.8%). Mean completion time was also 16.7% lower than for A2C, 33.5% lower than for greedy scheduling, and 46.9% lower than for round-robin scheduling.",
           "The result is multi-objective rather than uniformly dominant: greedy achieved the lowest mean waiting time (291.16 s) and per-robot movement distance (177.34 m), while Attn-PPO used 357.26 s and 189.14 m. Attention performed best when the objective emphasized overall mission completion and balanced robot queues.",
           "The strongest conclusion is bounded to this simulation configuration and the available logged runs, which do not identify matched independent training seeds. The study currently uses one map, three UGVs, a fixed task pool, and UAV-assisted task discovery; feature-aligned ablations, matched seeds, additional layouts, higher arrival rates, and physical-robot transfer remain future work."
         ]
@@ -136,7 +138,7 @@ const ENTRIES = [
         heading: "Research communication",
         points: [
           "Prepared the project as a first-author manuscript covering the ROS 2/RMF architecture, MDP, attention encoder, controlled baselines, ablations, experimental trade-offs, and limitations.",
-          "Submitted the manuscript on August 1, 2026 to the IEEE Annual Congress on Artificial Intelligence of Things; it was accepted at IEEE AIoT 2026 on October 16, 2026.",
+          "We submitted the manuscript on August 1, 2026. IEEE AIoT accepted it on October 16, and the paper was presented at the conference in December.",
           "Extended the original logistics formulation toward search-and-rescue scenarios, where aerial sensing supplies target locations and ground robots perform the response."
         ]
       }
@@ -148,7 +150,7 @@ const ENTRIES = [
           "Attention-Enhanced PPO for UGV Task Dispatching in UAV-Assisted Open-RMF Logistics",
         authors: "Tianyu Lu (first author)",
         venue:
-          "Accepted at the IEEE Annual Congress on Artificial Intelligence of Things 2026 (IEEE AIoT 2026).",
+          "Presented at the 2026 IEEE Annual Congress on Artificial Intelligence of Things (IEEE AIoT).",
         summary:
           "Presents the complete ROS 2/Open-RMF pipeline, 63-dimensional dispatching MDP, masked 12-token attention encoder, and a shared-pipeline comparison with PPO, A2C, DQN, greedy, and round-robin scheduling.",
         href: "docs/Attn_PPO_Paper_Draft (1).pdf",
@@ -382,7 +384,7 @@ const ENTRIES = [
     imageCaption: "The assembled prototype weighed 280.5 g in this configuration.",
     companionImage: "images/ekdrone/airframe-parts.webp",
     blurb:
-      "I led hardware integration for a four-person racing drone team. I wired the four motors to the control board, configured the receiver, and piloted the first flight.",
+      "I led hardware integration for a four-person racing drone team. I wired the four motors to the control board, configured the receiver, and piloted our test flights.",
     tags: ["3D printing", "CAD", "Electronics", "FPV", "Flight testing"],
     overview: [
       "Four sets of motor wires meet at one small board in the center of our racing drone. My job was to fit that board, the receiver, and the power leads inside the narrow shell.",
