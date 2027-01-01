@@ -23,11 +23,12 @@ function renderStemBridgePage(root, entry) {
       <canvas id="stem-wave-canvas" aria-hidden="true"></canvas>
       <div class="stem-wrap stem-hero-content">
         <a class="stem-back" href="index.html#experience">All work</a>
-        <span class="stem-kicker">2025 UT Dallas STEM Bridge · Group 11</span>
+        <span class="stem-kicker">2025 UT Dallas STEM Bridge · Group 11 · ${entry.date}</span>
         <h1>Machine Learning-Enabled<br><span>Wind-Turbine Condition Monitoring</span></h1>
+        <p><strong>${entry.role}</strong> · ${entry.org}</p>
         <p class="stem-hero-lede">
-          I worked with four teammates to test how well an LSTM could distinguish
-          three levels of generator winding faults. I presented our team’s poster
+          I worked with four teammates under Dr. Jie Zhang to test how well an LSTM could distinguish
+          mild, medium and severe generator winding faults. I presented our team’s poster
           on how noise affected the model’s accuracy.
         </p>
         <div class="stem-stats" aria-label="Project highlights">

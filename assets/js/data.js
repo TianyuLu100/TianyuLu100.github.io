@@ -29,43 +29,54 @@ const SITE = {
   tagline:
     "I study how robots share work and how computers interpret camera images. I also build drones and record podcasts about engineering failures and self-driving cars.",
   description:
-    "Tianyu Lu — student at the Texas Academy of Mathematics and Science, University of North Texas. Research in multi-robot dispatching and autonomous-driving perception, plus drone hardware and aerodynamics.",
+    "Tianyu Lu — student at the Texas Academy of Mathematics and Science, University of North Texas. Research in multi-robot scheduling, computer vision and machine learning, plus drone hardware and aerodynamics.",
   location: "Denton, TX",
   school: "TAMS, University of North Texas",
-  email: "TianyuLu@my.unt.edu",
+  email: "andylutianyu@gmail.com",
   github: "",
-  resume: "docs/TianyuLuResume.pdf?v=20261229",
+  resume: "docs/TianyuLuResume.pdf?v=20261231",
   about: [
-    "I’m a student at the Texas Academy of Mathematics and Science (TAMS), a residential early-college program at the University of North Texas. I attended Jasper High School in Plano for grades 9 and 10, then enrolled at TAMS in August 2025. I expect to graduate in May 2027.",
-    "I founded Jasper’s first physics club, recruited more than 60 members, and coached our PhysicsBowl team to second place in Division 1, Region 11 (Texas). At TAMS, I head Mu Alpha Theta’s Physics Competition Committee and lead weekly F=ma practice.",
-    "I started my Himalaya channel in 2018 with recitations and English dubbing. In late 2025, I began writing and recording two engineering series. I’ve produced 26 episodes so far, 17 for Engineering Insights and 9 for Self-Driving Beginner’s Journal. The channel has over 17,000 plays across all recordings.",
-    "At Stephens Elementary, I tutor about 20 fourth and fifth graders each week. I also organized MathFun, a workshop where students solved math problems through games. In ninth and tenth grade, I volunteered with AYLUS at park concession stands and helped pack books and meals for donation.",
-    "I played point guard in the UNT Open Basketball Tournament. I lift weights and run most days."
+    "I’m a student at the Texas Academy of Mathematics and Science (TAMS), a residential early-college program at the University of North Texas. I completed grades 9 and 10 at Jasper High School in Plano, joined TAMS in August 2025 and expect to graduate in May 2027.",
+    "As founder and president of Jasper’s first physics club, I recruited more than 60 members and coached our team to second place in PhysicsBowl Division 1, Region 11 (Texas). At TAMS, I head Mu Alpha Theta’s Physics Competition Committee. I lead weekly mechanics sessions and compiled a bank of past F=ma problems for students to practice on their own.",
+    "I founded my Himalaya audio channel in 2018, starting with recitations and English dubbing. Since late 2025, I’ve written, hosted and produced 26 episodes across two series, 17 for Engineering Insights and 9 for Self-Driving Beginner’s Journal. The channel has over 17,000 plays across all recordings.",
+    "As a math tutor at Stephens Elementary School, I work with about 20 fourth and fifth graders in small groups each week. I organized MathFun, a workshop where students solve math problems through games. At Jasper, I volunteered with the National Honor Society, tutoring Algebra 1 and Geometry and preparing chemistry lab equipment.",
+    "In grades 9 and 10, I ran park concessions with the Alliance of Youth Leaders in the United States (AYLUS). Our division raised about $4,000 for Children’s Health. I also packed books for communities in Africa and prepared meals with Feed My Starving Children.",
+    "I’ve been a co-captain and starting point guard for TAMS basketball since grade 11. I lead two teams during games and help organize practices. I competed in the UNT Open Basketball Tournament. I’ve trained independently through lifting and running since 2023. I also competed in local contract bridge tournaments from 2014 to 2023."
   ],
   skills: [
     {
-      heading: "Autonomous systems and machine learning",
-      items:
-        "PPO-based task dispatching, Open-RMF, MMDetection, Transformer and occupancy-model workflows"
+      "heading": "Programming and web",
+      "items": "Python, C++, Java, JavaScript, HTML and CSS"
     },
     {
-      heading: "Drone hardware and control",
-      items:
-        "Hardware integration and flight tuning, 3D printing, pre-flight risk checks"
+      "heading": "Robotics",
+      "items": "Multi-robot simulation and task scheduling with ROS 2, Gazebo and Open-RMF"
     },
     {
-      heading: "Mechanical modeling and simulation",
-      items: "ANSYS Fluent modeling and meshing, aerodynamic simulation"
+      "heading": "Machine learning",
+      "items": "Reinforcement learning (PPO), object detection (MMDetection) and LSTM evaluation"
     },
     {
-      heading: "Communication",
-      items:
-        "Research writing, poster presentations, podcast scripting, recording, and production"
+      "heading": "Drone hardware",
+      "items": "Motor wiring, radio receiver setup, flight controller tuning and 3D printing"
     },
     {
-      heading: "Programming Languages",
-      items: "Python, Java, C++, JavaScript, HTML, CSS"
+      "heading": "Aerodynamics",
+      "items": "ANSYS Fluent, mesh refinement, turbulence modeling and lift-to-drag analysis"
+    },
+    {
+      "heading": "Communication",
+      "items": "Technical writing, poster presentations, podcast scripting and audio production"
     }
+  ],
+  honors: [
+    "University of North Texas Undergraduate Research Fellowship · Grade 12",
+    "USA Mathematical Olympiad (USAMO) qualifier, AIME personal best of 12/15 · Grade 11",
+    "AMC 10 Distinguished Honor Roll (top 1%) and AMC 12 Distinction (top 5%) · Grades 10–11",
+    "USA Physics Olympiad (USAPhO) qualifier through F=ma · Grade 10",
+    "PhysicsBowl, second-place team in Division 1, Region 11 (Texas) · Grade 10",
+    "Best Science Education Award (team), UT Dallas STEM Bridge Summer Research Camp · Grade 11",
+    "Plano ISD Superintendent’s Scholar Award · Grade 10"
   ]
 };
 
@@ -76,12 +87,12 @@ const ENTRIES = [
     date: "Grades 11–12",
     kind: "experience",
     title: "UAV-Assisted UGV Task Dispatching",
-    role: "Student Researcher",
-    org: "University of North Texas, Prof. Qing Yang's Lab",
+    role: "Student Researcher & First Author",
+    org: "Prof. Qing Yang’s Lab, UNT",
     image: "images/yang-lab-results.svg",
     imageFit: "contain",
     blurb:
-      "I built a scheduler that assigns tasks from a simulated drone to three ground robots. In an airport simulation, the robots completed 20 tasks in 16% less time on average than with standard PPO. My first-author paper on this work was presented at IEEE AIoT 2026.",
+      "I built an airport simulation to compare six ways to assign tasks from a simulated drone to three ground robots. With my attention-enhanced scheduler, the robots completed 20 tasks in 16% less time on average than with standard PPO. My first-author paper on this work was presented at IEEE AIoT 2026.",
     tags: [
       "Attn-PPO",
       "ROS 2",
@@ -180,18 +191,19 @@ const ENTRIES = [
     id: "autonomous-perception",
     date: "Grades 11–12",
     kind: "experience",
-    title: "Autonomous Driving Perception and Multi-Task Vision",
+    title: "Computer Vision and Machine Learning",
     role: "Research Assistant",
-    org: "University of North Texas · Autonomous Driving Perception Project",
+    org: "University of North Texas",
     image: "images/perception-order.svg",
     imageAlt: "Late-training loss fell by 21.9% for Mamba-VL and 9.1% for GiT, with little change for DeepSeek-VL2-Tiny.",
     imageFit: "contain",
     blurb:
-      "I compared learning curves for three models trained on 20,000 COCO images. Giving vertical position before height reduced late-stage training loss by 21.9% for Mamba-VL and 9.1% for GiT.",
+      "I compared six learning curves for three models trained on 20,000 COCO images. Giving vertical position before height reduced late-stage training loss for horizontal position by 21.9% for Mamba-VL, 9.1% for GiT and less than 0.01% for DeepSeek-VL2-Tiny.",
     tags: ["Computer vision", "COCO", "Autoregressive models", "MMDetection", "Multi-task learning"],
     overview: [
       "A model sees a street photo and knows it’s looking for a car. We give it the height and vertical position of the box around the car. If we swap those two clues, does the model get better at predicting the box’s horizontal position?",
-      "At UNT, I plotted and compared learning curves for three vision models trained on the same 20,000 COCO images. When vertical position came before height, late-stage training loss for horizontal position fell by 21.9% for Mamba-VL and 9.1% for GiT. For DeepSeek-VL2-Tiny, the two curves nearly overlapped."
+      "At UNT, I plotted and compared learning curves for three vision models trained on the same 20,000 COCO images. When vertical position came before height, late-stage training loss for horizontal position fell by 21.9% for Mamba-VL and 9.1% for GiT. For DeepSeek-VL2-Tiny, the reduction was less than 0.01%.",
+      "I contributed a side-by-side comparison of six learning curves to our team’s draft manuscript. Pairing the two input orders for each model showed how its sensitivity to order changed during training."
     ],
     orderStudy: {
       source: "When Equivalent Information Is Not Equally Learnable: Order Sensitivity in Autoregressive Models",
@@ -229,16 +241,16 @@ const ENTRIES = [
   },
   {
     id: "stem-bridge",
-    date: "Grade 10",
+    date: "Grade 11",
     kind: "experience",
     layout: "stem-rich",
     title: "Wind-Turbine Condition Monitoring",
-    role: "Team Researcher",
-    org: "UT Dallas STEM Bridge, advised by Dr. Jie Zhang",
+    role: "Team Researcher & Presenter",
+    org: "STEM Bridge Summer Research Camp, UT Dallas",
     image: "images/utdwind.png",
     imageFit: "contain",
     blurb:
-      "I helped test an LSTM model that classified three levels of generator winding faults. Validation accuracy fell from 100% on clean signals to 46% with noise at a signal-to-noise ratio of 10. Our team won the Best Science Education Award.",
+      "I tested an LSTM model for mild, medium and severe generator winding faults. Validation accuracy fell from 100% on clean signals to 46% at a signal-to-noise ratio of 10. I presented our team’s poster, and we won the Best Science Education Award.",
     tags: ["LSTM", "GRU", "2D CNN", "DWT", "Python"],
     links: [
       {
@@ -375,9 +387,9 @@ const ENTRIES = [
     id: "ekdrone",
     date: "Grades 11–12",
     kind: "project",
-    title: "EkDrone Racing UAV",
-    role: "Hardware Lead and Pilot",
-    org: "EkDrone Racing UAV Project · TAMS / UNT",
+    title: "EkDrone Racing Team",
+    role: "Hardware Lead & Pilot",
+    org: "TAMS, University of North Texas",
     layout: "build",
     image: "images/ekdrone/prototype.webp",
     imageAlt: "Assembled EkDrone quadrotor standing on a digital scale showing 280.5 g",
@@ -453,7 +465,7 @@ const ENTRIES = [
       {
         heading: "Flight testing and next steps",
         points: [
-          "I tuned the controls to test how the drone responded to steering inputs.",
+          "I piloted our test flights and tuned the controls to assess how the drone responded to steering inputs.",
           "Our long-term speed target is about 400 km/h (250 mph). We are studying how the shape of the rotor supports, the propellers, and the placement of the electronics affect drag and stability.",
           "We plan to test auto-hover and straight-line assistance to make future flight tests easier to repeat. We also plan to share our build notes with other students."
         ]
@@ -465,9 +477,9 @@ const ENTRIES = [
     id: "UAV",
     date: "Grades 11–12",
     kind: "project",
-    title: "Quadrotor Platform for Autonomous Navigation",
+    title: "Independent UAV Project",
     role: "Independent Drone Builder",
-    org: "Autonomous Navigation Project",
+    org: "Quadrotor for autonomous navigation",
     image: "images/drone1.jpg",
     blurb:
       "I independently built a quadrotor with a depth camera, a Jetson onboard computer, and a PX4-capable flight controller. I plan to use it to study autonomous navigation.",
@@ -557,15 +569,15 @@ const ENTRIES = [
     id: "wing-washout",
     date: "Grade 10",
     kind: "project",
-    title: "Wing Washout Aerodynamics Study",
-    role: "Team Researcher",
+    title: "Wing Washout Study",
+    role: "Team Leader & Researcher",
     org: "Jasper High School Science Fair",
     image: "images/wash.jpg",
     blurb:
-      "We simulated a simplified Boeing 737 half-wing in ANSYS Fluent. Across 21 cases, we compared 0°, 3°, and 5° of wing twist at seven angles of attack. More twist delayed or limited airflow separation near the wingtip.",
+      "I led our team’s study of a simplified Boeing 737 half-wing in ANSYS Fluent. Across 21 cases, we compared 0°, 3°, and 5° of wing twist at seven angles of attack. More twist delayed or limited airflow separation near the wingtip.",
     tags: ["ANSYS Fluent", "SST k-omega", "CFD", "Aerodynamics"],
     overview: [
-      "I presented our simulations at the Jasper High School science fair. We wanted to know whether twisting the outer part of a wing downward could delay wingtip stall and how that change would affect the lift-to-drag ratio.",
+      "I presented our simulations at the Jasper High School Science Fair and identified the need for experimental validation. We wanted to know whether twisting the outer part of a wing downward could delay wingtip stall and how that change would affect the lift-to-drag ratio.",
       "Geometry follows a simplified half-wing: root chord 4.9 m, tip chord 1.25 m, semi-span 10.44 m, and quarter-chord sweep 25°. Type 1 sections match the root airfoil (cuts at 3 m); Type 2 sections at 7 m and 10 m use a different-camber airfoil, which acts like built-in aerodynamic twist. On top of that, the outboard section is set to 0°, 3°, or 5° geometric washout while the root reference section remains unchanged.",
       "Cases are named 737-rootTip-angleOfAttack, e.g. 737-0-12 is 0° tip twist at 12° angle of attack and 737-5-18 is 5° tip twist at 18°. Angle of attack runs 0°–18° in 3° steps. Each case saves static pressure, velocity, and velocity vectors on the symmetry plane and on cuts 3 m, 7 m, and 10 m from the root."
     ],
